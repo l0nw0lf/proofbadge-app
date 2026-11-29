@@ -1,0 +1,23 @@
+:root { --bg: #f6f7f9; --card: #fff; --text: #14181f; --muted: #5a6472; --accent: #1f6f43; --warn: #fff3d6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 30rem; margin: 0 auto; padding: 3rem 1rem; }
+h1 { margin: 0 0 .5rem; font-size: 2rem; }
+section { background: var(--card); border: 1px solid #e1e5ea; border-radius: 12px; padding: 1.25rem; margin: 1.5rem 0; }
+.claim { font-size: 1.25rem; font-weight: 600; margin-top: 0; }
+.note, footer { color: var(--muted); font-size: .875rem; }
+.warning { background: var(--warn); border-radius: 8px; padding: .75rem 1rem; }
+button { background: var(--accent); color: #fff; border: 1px solid var(--accent); border-radius: 8px; padding: .65rem 1.1rem; font: inherit; cursor: pointer; }
+button.secondary { background: transparent; color: var(--accent); }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, a:focus-visible { outline: 3px solid #4c8bf5; outline-offset: 2px; }
+.row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
+.steps li { color: var(--muted); margin-bottom: .35rem; }
+.steps li.active { color: var(--text); font-weight: 600; }
+.steps li.done { color: var(--accent); }
+.badge { border: 2px solid var(--accent); border-radius: 12px; padding: 1rem 1.25rem; }
+.badge h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
+.badge dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 0; }
+.badge dt { color: var(--muted); }
+.badge dd { margin: 0; min-width: 0; }
+.mono { font-family: ui-monospace, monospace; font-size: .8rem; overflow-wrap: anywhere; }
