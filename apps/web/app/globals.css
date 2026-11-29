@@ -1,23 +1,38 @@
-:root { --bg: #f6f7f9; --card: #fff; --text: #14181f; --muted: #5a6472; --accent: #1f6f43; --warn: #fff3d6; }
+:root { --text: #eef2ff; --muted: #a3adc7; --accent: #6ee7b7; --line: rgba(255,255,255,.12); }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
-main { max-width: 30rem; margin: 0 auto; padding: 3rem 1rem; }
-h1 { margin: 0 0 .5rem; font-size: 2rem; }
-section { background: var(--card); border: 1px solid #e1e5ea; border-radius: 12px; padding: 1.25rem; margin: 1.5rem 0; }
-.claim { font-size: 1.25rem; font-weight: 600; margin-top: 0; }
+html { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(900px 500px at 50% -10%, #1d3b5c 0%, transparent 70%), #0a0f1c; background-attachment: fixed; }
+main { max-width: 34rem; margin: 0 auto; padding: 4rem 1rem 2rem; text-align: center; }
+h1 { margin: 0 0 .75rem; font-size: clamp(2.5rem, 9vw, 3.5rem); line-height: 1.1; letter-spacing: -.03em;
+  background: linear-gradient(90deg, #6ee7b7, #7dd3fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+main > p { margin: 0 auto; max-width: 28rem; color: var(--muted); font-size: 1.125rem; }
+section { margin: 2.25rem 0 1.5rem; padding: 2rem 1.5rem; border: 1px solid var(--line); border-radius: 20px;
+  background: rgba(255,255,255,.045); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+section:empty { display: none; }
+.claim { margin: 0 0 .75rem; font-size: 1.4rem; font-weight: 700; line-height: 1.35; }
+.claim::before { content: "CLAIM TO PROVE"; display: block; margin-bottom: .5rem; color: var(--accent); font-size: .75rem; letter-spacing: .14em; }
 .note, footer { color: var(--muted); font-size: .875rem; }
-.warning { background: var(--warn); border-radius: 8px; padding: .75rem 1rem; }
-button { background: var(--accent); color: #fff; border: 1px solid var(--accent); border-radius: 8px; padding: .65rem 1.1rem; font: inherit; cursor: pointer; }
-button.secondary { background: transparent; color: var(--accent); }
+footer { max-width: 26rem; margin: 0 auto; }
+.warning { margin-top: 0; padding: .875rem 1rem; border: 1px solid rgba(251,191,36,.4); border-radius: 12px; background: rgba(251,191,36,.12); color: #fde68a; text-align: left; }
+.warning a { color: inherit; }
+button { width: 100%; margin-top: .5rem; padding: .85rem 1.25rem; border: 1px solid transparent; border-radius: 12px;
+  background: linear-gradient(90deg, #6ee7b7, #7dd3fc); color: #06201a; font: inherit; font-weight: 700; cursor: pointer; transition: filter .15s, transform .15s; }
+button:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+button.secondary { background: transparent; border-color: var(--line); color: var(--text); }
 button:disabled { opacity: .55; cursor: default; }
-button:focus-visible, a:focus-visible { outline: 3px solid #4c8bf5; outline-offset: 2px; }
+button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1rem; }
-.steps li { color: var(--muted); margin-bottom: .35rem; }
-.steps li.active { color: var(--text); font-weight: 600; }
+.row button { flex: 1 1 9rem; width: auto; }
+.steps { margin: 0 0 1.25rem; padding: 0; list-style: none; counter-reset: step; text-align: left; }
+.steps li { counter-increment: step; margin-bottom: .5rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); }
+.steps li::before { content: counter(step) ". "; }
+.steps li.active { border-color: var(--accent); color: var(--text); font-weight: 600; }
 .steps li.done { color: var(--accent); }
-.badge { border: 2px solid var(--accent); border-radius: 12px; padding: 1rem 1.25rem; }
-.badge h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
-.badge dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 0; }
+.badge { padding: 1.5rem; border: 1px solid var(--accent); border-radius: 16px; background: linear-gradient(145deg, rgba(110,231,183,.14), rgba(125,211,252,.06)); text-align: left; }
+.badge h2 { margin: 0 0 1rem; font-size: 1.35rem; }
+.badge dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; margin: 0; }
 .badge dt { color: var(--muted); }
 .badge dd { margin: 0; min-width: 0; }
 .mono { font-family: ui-monospace, monospace; font-size: .8rem; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
