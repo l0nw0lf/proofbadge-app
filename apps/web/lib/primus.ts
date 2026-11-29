@@ -21,6 +21,7 @@ export async function proveClaim(
 
   onStep('connect');
   // Imported here so the browser-only SDK never runs during server rendering.
+  // @ts-ignore: the SDK's type files are not exposed through its package.json exports.
   const { PrimusNetwork } = await import('@primuslabs/network-js-sdk');
   const primus: any = new PrimusNetwork();
   await primus.init(provider, CHAIN_ID);
