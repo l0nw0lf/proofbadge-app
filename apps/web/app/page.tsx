@@ -2,6 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAccount, useConnect, useSwitchChain } from 'wagmi';
 import BadgeCard from '@/components/BadgeCard';
+import Demo from '@/components/Demo';
+import Hero from '@/components/Hero';
+import { Backdrop, InfoSections } from '@/components/InfoSections';
 import ProofSteps from '@/components/ProofSteps';
 import { CHAIN_ID, CLAIM_TEXT } from '@/lib/config';
 import { explainError, type Failure } from '@/lib/errors';
@@ -143,12 +146,21 @@ export default function Page() {
   }
 
   return (
-    <main>
-      <h1>ProofBadge</h1>
-      <p>Prove a fact about your GitHub account without sharing your password or token.</p>
-      <section aria-live="polite">{screen()}</section>
-      <footer>Checked in your browser with the Primus SDK. This is a demo, not a tamper-proof public record.</footer>
-    </main>
+    <>
+      <Backdrop />
+      <Hero />
+      <main>
+        <Demo />
+        <section className="w" id="live">
+          <span className="tag">LIVE VERIFICATION · EXPERIMENTAL</span>
+          <h2>Try the real flow</h2>
+          <p className="m">Still in testing: no real proof has succeeded yet. Pressing Prove may spend test ETH on a task fee and gas, even if the proof fails.</p>
+          <div className="panel" aria-live="polite">{screen()}</div>
+        </section>
+        <InfoSections />
+      </main>
+      <footer className="w">Independent project, not an official Primus product. Checked in your browser with the Primus SDK, so this is not a tamper-proof public record.</footer>
+    </>
   );
 }
 
