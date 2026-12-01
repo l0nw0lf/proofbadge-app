@@ -16,7 +16,7 @@ export default function Hero() {
       <div>
         <span className="tag">BUILT AROUND PRIMUS zkTLS</span>
         <h1>Prove it.<br /><span className="g">Don&apos;t expose it.</span></h1>
-        <p className="lead">ProofBadge is designed to show that a developer has at least 5 public GitHub repos, without asking for a password or token.</p>
+        <p className="lead">ProofBadge is designed to show that a developer has at least 5 public GitHub repos, using GitHub&apos;s own sign-in. It never sees your password.</p>
         <a className="btn" href="#demo">Try the demo</a>
         <a className="btn o" href="#status">What works today</a>
       </div>

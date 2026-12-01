@@ -1,5 +1,4 @@
-import { CLAIM_TEXT } from '@/lib/config';
-import type { Badge } from '@/lib/primus';
+import { CLAIM_TEXT, type Badge } from '@/lib/config';
 
 export default function BadgeCard({ badge }: { badge: Badge }) {
   const shortWallet = `${badge.wallet.slice(0, 6)}…${badge.wallet.slice(-4)}`;
