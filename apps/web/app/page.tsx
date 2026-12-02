@@ -13,7 +13,7 @@ export default function Page() {
         <section className="w" id="live">
           <span className="tag">LIVE VERIFICATION · EXPERIMENTAL</span>
           <h2>Try the real flow</h2>
-          <p className="m">Still in testing. ProofBadge covers the Base Sepolia test fee, so your wallet only signs a free message.</p>
+          <p className="m">Experimental. ProofBadge covers the Base Sepolia test fee, so your wallet only signs a free message.</p>
           <LiveCheck />
         </section>
         <InfoSections />
