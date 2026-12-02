@@ -100,6 +100,7 @@ export async function runProof(key: string, userWallet: string, login: string): 
       throw new ProofError('The proof does not contain the expected rule.');
     }
     if (!conditionIsTrue(record.data)) {
+      console.error('Condition not true. Record data:', JSON.stringify(record.data)?.slice(0, 400), 'conditions:', JSON.stringify(record.attConditions)?.slice(0, 400));
       throw new ProofError(`The proof did not show at least ${CLAIM.value} public repos.`);
     }
     const verifiedAt = toMillis(record.timestamp);
