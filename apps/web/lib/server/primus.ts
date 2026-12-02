@@ -1,5 +1,5 @@
 import { ethers } from 'ethers';
-import { conditionIsTrue, hasExpectedCondition, isExpectedRequest, isExpectedResolve, profileUrl, toMillis } from '../checks';
+import { isExpectedRequest, isExpectedResolve, meetsClaim, profileUrl, repoCount, toMillis } from '../checks';
 import { CHAIN_ID, CLAIM, type Badge } from '../config';
 
 const RPC_URL = 'https://sepolia.base.org';
@@ -72,7 +72,7 @@ export async function runProof(key: string, userWallet: string, login: string): 
           header: { 'User-Agent': 'ProofBadge', Accept: 'application/vnd.github+json' },
           body: '',
         }],
-        responseResolves: [[{ keyName: CLAIM.key, parseType: 'json', parsePath: CLAIM.path, op: CLAIM.op, value: CLAIM.value }]],
+        responseResolves: [[{ keyName: CLAIM.key, parseType: 'json', parsePath: CLAIM.path }]],
       },
       90_000,
     );
@@ -95,16 +95,15 @@ export async function runProof(key: string, userWallet: string, login: string): 
       throw new ProofError('The proof belongs to a different wallet.');
     }
     if (!isExpectedRequest(record.request, login)) throw new ProofError('The proof used a different GitHub request.');
-    if (!isExpectedResolve(record.responseResolve) || !hasExpectedCondition(record.attConditions)) {
-      console.error('Unexpected condition record', record.responseResolve, record.attConditions);
-      throw new ProofError('The proof does not contain the expected rule.');
+    if (!isExpectedResolve(record.responseResolve)) {
+      console.error('Unexpected resolve record', JSON.stringify(record.responseResolve)?.slice(0, 300));
+      throw new ProofError('The proof does not contain the expected field.');
     }
-    // The confirmed on-chain record keeps the rule but not the result (its data is empty),
-    // so the true/false result is read from the proof Primus returned for this same task.
-    const result = first.attestation?.data;
-    if (!conditionIsTrue(result)) {
-      console.error('Condition not true. Result data:', JSON.stringify(result)?.slice(0, 400), 'on-chain data:', JSON.stringify(record.data)?.slice(0, 100), 'conditions:', JSON.stringify(record.attConditions)?.slice(0, 400));
-      throw new ProofError(`The proof did not show at least ${CLAIM.value} public repos.`);
+    // Prefer the confirmed on-chain data; fall back to the proof Primus returned for this task.
+    const count = repoCount(record.data) ?? repoCount(first.attestation?.data);
+    if (!meetsClaim(count)) {
+      console.error('Claim not met or unreadable', { count, onChain: JSON.stringify(record.data)?.slice(0, 100), returned: JSON.stringify(first.attestation?.data)?.slice(0, 100) });
+      throw new ProofError(count === null ? 'The proof result could not be read.' : `The proof did not show at least ${CLAIM.min} public repos.`);
     }
     const verifiedAt = toMillis(record.timestamp);
     if (verifiedAt === null) throw new ProofError('The proof has no valid time.');

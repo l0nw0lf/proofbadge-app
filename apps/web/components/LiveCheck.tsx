@@ -164,7 +164,7 @@ export default function LiveCheck() {
       <>
         <p className="claim">{CLAIM_TEXT}</p>
         <p className="note">Signed in to GitHub as <b>{user.login}</b>.</p>
-        <p className="note">Your badge hides your username and repo count. <b>The proof record on Base Sepolia is public.</b> It includes your GitHub profile link, which contains your username, and your wallet address. Anyone with the task ID can look it up.</p>
+        <p className="note">The badge hides your username and repo count. <b>The proof record on Base Sepolia is public.</b> It includes your GitHub profile link (which contains your username), your public repo count and your wallet address. Anyone with the task ID can look it up.</p>
         <div className="row">
           <button onClick={prove}>I understand, create proof</button>
           <button className="secondary" onClick={signOut}>Sign out</button>

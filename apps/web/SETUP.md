@@ -4,8 +4,8 @@
 1. The visitor connects a wallet and signs a free message.
 2. They sign in on GitHub. The server reads their username and does not store the token.
 3. The server's test wallet pays for a Primus task. The proof is addressed to the visitor's wallet.
-4. Primus checks `public_repos >= 5` on `https://api.github.com/users/<username>`.
-5. The server reads the confirmed Base Sepolia record and checks wallet, request, rule and result.
+4. Primus checks `public_repos` on `https://api.github.com/users/<username>`.
+5. The server reads the confirmed record, checks wallet, request and field, and compares the count with 5 itself.
    Only then is a badge shown.
 
 ## Setup steps
@@ -32,7 +32,7 @@
 ## Limits
 - Not yet shown to work: no real proof has been created with this code.
 - The badge hides the username and repo count, but the **on-chain proof record is public** and
-  includes the profile link (with the username) and the visitor's wallet address.
+  includes the profile link (with the username), the public repo count and the visitor's wallet address.
 - Visitors trust the ProofBadge server to link the GitHub sign-in to the wallet. Primus checks
   only the public repo count.
 - The badge exists only on the page. A screenshot of it can be faked.
