@@ -99,8 +99,11 @@ export async function runProof(key: string, userWallet: string, login: string): 
       console.error('Unexpected condition record', record.responseResolve, record.attConditions);
       throw new ProofError('The proof does not contain the expected rule.');
     }
-    if (!conditionIsTrue(record.data)) {
-      console.error('Condition not true. Record data:', JSON.stringify(record.data)?.slice(0, 400), 'conditions:', JSON.stringify(record.attConditions)?.slice(0, 400));
+    // The confirmed on-chain record keeps the rule but not the result (its data is empty),
+    // so the true/false result is read from the proof Primus returned for this same task.
+    const result = first.attestation?.data;
+    if (!conditionIsTrue(result)) {
+      console.error('Condition not true. Result data:', JSON.stringify(result)?.slice(0, 400), 'on-chain data:', JSON.stringify(record.data)?.slice(0, 100), 'conditions:', JSON.stringify(record.attConditions)?.slice(0, 400));
       throw new ProofError(`The proof did not show at least ${CLAIM.value} public repos.`);
     }
     const verifiedAt = toMillis(record.timestamp);
